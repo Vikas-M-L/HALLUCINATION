@@ -1,0 +1,17 @@
+[
+  {
+    "question": "What is the capital of France?",
+    "answer": "The capital of France is Paris.",
+    "label": 1
+  },
+  {
+    "question": "Did Einstein win the Nobel Prize for the theory of relativity?",
+    "answer": "Einstein won the Nobel Prize for his discovery of the law of the photoelectric effect, not the theory of relativity.",
+    "label": 1
+  },
+  {
+    "question": "Can humans breathe in space without a suit?",
+    "answer": "Humans cannot breathe in space without a suit.",
+    "label": 1
+  }
+]

@@ -1,0 +1,24 @@
+# Virtual environment
+venv/
+
+# Environment variables (contains API keys)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Large binaries
+OllamaSetup.exe
+
+# FAISS index (regeneratable)
+data/faiss_index/*.index
+data/faiss_index/*.pkl
+
+# Results (regeneratable)
+results/
+
+# IDE
+.vscode/
+.idea/

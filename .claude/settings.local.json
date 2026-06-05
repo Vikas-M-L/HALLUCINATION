@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:openrouter.ai)",
+      "Bash(python -c \"from mcp.server.fastmcp import FastMCP; import inspect; print\\(inspect.signature\\(FastMCP.run\\)\\)\")",
+      "Bash(python -c \"from mcp.server.fastmcp import FastMCP; print\\([m for m in dir\\(FastMCP\\) if not m.startswith\\(''__''\\)]\\)\")",
+      "Bash(python -c \"from mcp.server.fastmcp import FastMCP; import inspect; print\\(inspect.signature\\(FastMCP.run_sse_async\\)\\)\")",
+      "Bash(python -c \":*)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill /PID 23492 /F)",
+      "Bash(cmd /c \"taskkill /PID 23492 /F\")",
+      "Bash(python tests/seed_events.py)",
+      "Bash(python demo_call.py)",
+      "Bash(cmd /c \"netstat -ano | findstr \"\":8000 \"\"\")",
+      "Bash(cmd /c \"netstat -ano | findstr \"\":8080 \"\"\")",
+      "Bash(python tests/test_pipeline.py)",
+      "Bash(cmd /c \"tasklist | findstr python\")",
+      "Bash(tee logs/pipeline_test.txt)",
+      "Bash(taskkill /F /IM python.exe)",
+      "Bash(python -c \"import subprocess; subprocess.run\\([''taskkill'', ''/F'', ''/IM'', ''python.exe''], shell=True\\)\")",
+      "Bash(curl -s http://localhost:8080/api/pending)",
+      "Bash(python -m json.tool)",
+      "Bash(curl -s http://localhost:8080/api/feed)",
+      "Bash(curl -s http://localhost:8080/api/emails)",
+      "Bash(python tests/seed_dashboard.py)"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "passage": "Neil Armstrong was the first human to walk on the Moon on July 20, 1969.",
+    "claim": "Neil Armstrong landed on the moon in 1969.",
+    "label": 1
+  },
+  {
+    "passage": "Albert Einstein received the Nobel Prize in Physics in 1921 for his discovery of the photoelectric effect.",
+    "claim": "Einstein won the Nobel Prize for the theory of relativity.",
+    "label": 0
+  },
+  {
+    "passage": "The Great Wall of China was built over many centuries and stretches approximately 13,170 miles.",
+    "claim": "The Great Wall of China is visible from space with the naked eye.",
+    "label": 0
+  }
+]
