@@ -5,18 +5,38 @@ load_dotenv()
 
 # --- API Keys ---
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 HUGGINGFACE_TOKEN = os.getenv("HUGGINGFACE_TOKEN", "")
 SERPAPI_KEY = os.getenv("SERPAPI_KEY", "")
 
-# --- LLM Settings ---
-# Provider: 'ollama' for local models, 'openrouter' for cloud API
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
-LLM_MODEL = os.getenv("LLM_MODEL", "gemma2:2b" if LLM_PROVIDER == "ollama" else "google/gemma-4-31b-it:free")
+# --- LLM Provider Base URLs ---
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1")
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+
+# --- Default LLM (used for claim extraction) ---
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "groq")
+LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
 LLM_MAX_TOKENS = 512
 LLM_TEMPERATURE = 0.2
 LLM_RETRY_ATTEMPTS = 3
+
+# --- Contrastive Generator: Defender & Critic (with fallbacks) ---
+# Defender: Groq (primary) → DeepSeek (backup)
+DEFENDER_PROVIDER = os.getenv("DEFENDER_PROVIDER", "groq")
+DEFENDER_MODEL = os.getenv("DEFENDER_MODEL", "llama-3.3-70b-versatile")
+DEFENDER_FALLBACK_PROVIDER = os.getenv("DEFENDER_FALLBACK_PROVIDER", "deepseek")
+DEFENDER_FALLBACK_MODEL = os.getenv("DEFENDER_FALLBACK_MODEL", "deepseek-chat")
+
+# Critic: OpenRouter (primary) → Gemini (backup)
+CRITIC_PROVIDER = os.getenv("CRITIC_PROVIDER", "openrouter")
+CRITIC_MODEL = os.getenv("CRITIC_MODEL", "google/gemini-2.5-flash")
+CRITIC_FALLBACK_PROVIDER = os.getenv("CRITIC_FALLBACK_PROVIDER", "gemini")
+CRITIC_FALLBACK_MODEL = os.getenv("CRITIC_FALLBACK_MODEL", "gemini-2.5-flash")
 
 # --- NLI Model ---
 NLI_MODEL_NAME = "facebook/bart-large-mnli"

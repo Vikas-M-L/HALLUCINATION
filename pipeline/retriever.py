@@ -47,10 +47,14 @@ def _retrieve_faiss(claim: str, k: int) -> List[Dict]:
     if _faiss_index is None:
         return []
     embedder  = _get_embedder()
-    query_vec = embedder.encode([claim], convert_to_numpy=True)
+    query_vec = embedder.encode([claim], convert_to_numpy=True).astype(np.float32)
+    # Normalize for cosine similarity (index was built with IndexFlatIP on normalized vecs)
+    norms = np.linalg.norm(query_vec, axis=1, keepdims=True)
+    if norms[0, 0] > 0:
+        query_vec = query_vec / norms
     distances, indices = _faiss_index.search(query_vec, k)
     results = []
-    for dist, idx in zip(distances[0], indices[0]):
+    for sim, idx in zip(distances[0], indices[0]):
         if idx < 0 or idx >= len(_faiss_passages):
             continue
         passage = _faiss_passages[idx]
@@ -59,7 +63,7 @@ def _retrieve_faiss(claim: str, k: int) -> List[Dict]:
             "source": passage.get("source", "local"),
             "url":    passage.get("url", ""),
             "date":   passage.get("date", ""),
-            "score":  float(1.0 / (1.0 + dist)),
+            "score":  float(max(sim, 0.0)),  # cosine similarity in [0, 1]
         })
     return results
 

@@ -13,8 +13,7 @@ __pycache__/
 OllamaSetup.exe
 
 # FAISS index (regeneratable)
-data/faiss_index/*.index
-data/faiss_index/*.pkl
+data/faiss_index.*
 
 # Results (regeneratable)
 results/

@@ -1,12 +1,13 @@
 """
 Stage 3A — Contrastive Generator
-For each claim, generates two opposing arguments:
-  - Defender: reasons why the claim is likely true
-  - Critic:   reasons why the claim might be a hallucination
+For each claim, generates two opposing arguments using different LLM providers with fallback:
+  - Defender: Groq/llama-3.3-70b (primary) → DeepSeek/deepseek-chat (backup)
+  - Critic:   OpenRouter/gemini-2.5-flash (primary) → Gemini API (backup)
 """
 
 from typing import List, Dict
 from models import llm_client
+import config
 
 _DEFENDER_SYSTEM = (
     "You are a fact-checking assistant in the DEFENDER role. "
@@ -39,16 +40,27 @@ def generate_arguments(claim: str) -> Dict[str, str]:
     """
     Generate defender and critic arguments for a single claim.
 
+    Defender: Groq (primary) → DeepSeek (fallback)
+    Critic:   OpenRouter (primary) → Gemini (fallback)
+
     Returns:
         {"claim": str, "defender": str, "critic": str}
     """
-    defender = llm_client.chat(
-        _DEFENDER_PROMPT.format(claim=claim),
+    defender = llm_client.chat_with_fallback(
+        prompt=_DEFENDER_PROMPT.format(claim=claim),
+        primary_provider=config.DEFENDER_PROVIDER,
+        primary_model=config.DEFENDER_MODEL,
+        fallback_provider=config.DEFENDER_FALLBACK_PROVIDER,
+        fallback_model=config.DEFENDER_FALLBACK_MODEL,
         system_prompt=_DEFENDER_SYSTEM,
         max_tokens=256,
     )
-    critic = llm_client.chat(
-        _CRITIC_PROMPT.format(claim=claim),
+    critic = llm_client.chat_with_fallback(
+        prompt=_CRITIC_PROMPT.format(claim=claim),
+        primary_provider=config.CRITIC_PROVIDER,
+        primary_model=config.CRITIC_MODEL,
+        fallback_provider=config.CRITIC_FALLBACK_PROVIDER,
+        fallback_model=config.CRITIC_FALLBACK_MODEL,
         system_prompt=_CRITIC_SYSTEM,
         max_tokens=256,
     )
